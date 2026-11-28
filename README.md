@@ -1,6 +1,6 @@
 # Cybersecurity Tools
 
-A collection of lightweight, multithreaded network reconnaissance tools built entirely with Python's standard library (**zero external dependencies**).
+A collection of lightweight, command-line security tools built entirely with Python's standard library (**zero external dependencies**).
 
 ## Tools Included
 
@@ -53,9 +53,29 @@ python web_fuzzer.py -u http://example.com -w wordlist.txt
  dashboard            | 302       
 ```
 
+---
+
+### 3. Dictionary Hash Cracker (`hash_cracker.py`)
+Performs dictionary attacks against cryptographic hashes (`MD5`, `SHA-1`, `SHA-256`, and `SHA-512`) using Python's built-in `hashlib` module.
+
+**Usage:**
+```bash
+python hash_cracker.py -H <TARGET_HASH> -w <PATH_TO_WORDLIST> -a <ALGORITHM>
+```
+
+**Example:**
+```bash
+python hash_cracker.py -H 482c811da5d5b4bc6d497ffa98491e38 -w wordlist.txt -a md5
+```
+
+**Sample Output:**
+```text
+[+] Cracked! Plaintext: password123
+```
+
 ## Requirements
 * **Python 3.7+**
 * No external libraries or `pip install` required.
 
 ## Disclaimer
-These tools are created for **educational purposes and authorized security testing only**. Do not scan or fuzz networks, servers, or websites without explicit permission from the owner.
+These tools are created for **educational purposes and authorized security testing only**. Do not scan, fuzz, or test systems without explicit permission from the owner.
